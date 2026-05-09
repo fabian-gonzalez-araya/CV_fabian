@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Perfil Académico - Fabián González Araya</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    
+    <style>
+        /* Animaciones personalizadas */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .tab-content {
+            display: none;
+            animation: fadeIn 0.4s ease-out forwards;
+        }
+        
+        .tab-content.active {
+            display: block;
+        }
+
+        .nav-btn {
+            transition: all 0.3s ease;
+            position: relative;
+            white-space: nowrap;
+        }
+
+        .nav-btn::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 50%;
+            width: 0;
+            height: 2px;
+            background-color: #f97316; /* orange-500 */
+            transition: all 0.3s ease;
+            transform: translateX(-50%);
+        }
+
+        .nav-btn:hover::after, .nav-btn.active::after {
+            width: 100%;
+        }
+
+        .nav-btn.active {
+            color: #ea580c; /* orange-600 */
+            font-weight: 600;
+        }
+
+        /* Estilo para la imagen de perfil con borde degradado */
+        .profile-image-container {
+            background: linear-gradient(135deg, #ffedd5 0%, #fed7aa 100%);
+        }
+
+        /* Scroll personalizado */
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 6px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: #f1f1f1;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 4px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+    </style>
+</head>
+<body class="bg-gray-50 font-sans text-gray-700 p-2 md:p-8 flex items-center justify-center min-h-screen">
+
+    <!-- Tarjeta Principal -->
+    <div class="bg-white rounded-3xl shadow-xl overflow-hidden max-w-6xl w-full flex flex-col md:flex-row min-h-[700px]">
+        
+        <!-- Columna Izquierda: Perfil (Fija) -->
+        <div class="md:w-1/3 bg-gray-50 border-r border-gray-100 p-6 md:p-8 flex flex-col items-center text-center relative overflow-hidden">
+            <!-- Decoración de fondo -->
+            <div class="absolute top-0 left-0 w-full h-32 bg-orange-500/10 rounded-b-[50%] scale-150 -translate-y-16"></div>
+
+            <!-- Contenedor de Imagen -->
+            <div class="relative z-10 mb-4 group">
+                <div class="w-40 h-40 md:w-48 md:h-48 rounded-full profile-image-container p-2 shadow-lg mx-auto transition-transform duration-300 group-hover:scale-105">
+                    <!-- SE HA ACTUALIZADO LA FUENTE DE LA IMAGEN CON EL ENLACE PROPORCIONADO -->
+                    <img src="https://i1.rgstatic.net/ii/profile.image/11431281094203005-1667396701131_Q512/Fabian-Gonzalez-Araya.jpg" 
+                         onerror="this.src='https://placehold.co/400x400/fb8c00/ffffff?text=FGA'"
+                         alt="Fabián González Araya" 
+                         class="w-full h-full rounded-full object-cover border-4 border-white bg-white">
+                </div>
+                <div class="absolute bottom-2 right-4 bg-white p-2 rounded-full shadow-md text-orange-500" title="Profesor Asociado">
+                    <i data-lucide="award" class="w-5 h-5"></i>
+                </div>
+            </div>
+
+            <!-- Datos Principales -->
+            <h1 class="text-2xl font-bold text-gray-800 mb-1 leading-tight">Fabián González Araya</h1>
+            <p class="text-orange-600 font-bold mb-1 text-sm md:text-base">Director de Educación Virtual UPLA</p>
+            <p class="text-gray-500 text-xs md:text-sm font-medium mb-4">Dr © Tecnología Educativa</p>
+            
+            <div class="flex items-start gap-2 text-gray-600 text-xs md:text-sm mb-6 bg-white px-5 py-3 rounded-xl shadow-sm border border-gray-100 text-left">
+                <i data-lucide="university" class="w-4 h-4 text-orange-500 mt-0.5 flex-shrink-0"></i>
+                <div class="flex flex-col gap-1">
+                    <span>Universidad de Playa Ancha</span>
+                    <span>Universidad de las Américas (UDLA)</span>
+                    <span>INACAP</span>
+                </div>
+            </div>
+
+            <!-- Redes Sociales Rápidas -->
+            <div class="mt-auto flex gap-3 flex-wrap justify-center">
+                <a href="https://orcid.org/0000-0002-5276-725X" target="_blank" class="flex items-center gap-2 px-3 py-2 bg-white rounded-lg shadow-sm hover:shadow text-gray-600 hover:text-[#A6CE39] transition-colors border border-gray-100 text-xs font-bold group">
+                    <svg class="w-4 h-4 text-[#A6CE39] group-hover:scale-110 transition-transform" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.372 0 0 5.372 0 12s5.372 12 12 12 12-5.372 12-12S18.628 0 12 0zm-4.635 18.275H4.133v-9.106h3.232v9.106zm-1.616-10.43c-1.036 0-1.875-.84-1.875-1.875s.839-1.875 1.875-1.875c1.035 0 1.875.839 1.875 1.875s-.84 1.875-1.875 1.875zm13.195 10.43h-3.23v-4.576c0-1.091-.019-2.497-1.522-2.497-1.523 0-1.756 1.189-1.756 2.417v4.656h-3.231v-9.106h3.102v1.246h.044c.432-.818 1.486-1.68 3.061-1.68 3.275 0 3.88 2.155 3.88 4.957v4.583z"/></svg>
+                    ORCID
+                </a>
+                <a href="#" class="p-2 bg-white rounded-lg shadow-sm hover:shadow text-gray-400 hover:text-blue-600 transition-colors border border-gray-100">
+                    <i data-lucide="linkedin" class="w-5 h-5"></i>
+                </a>
+                <a href="mailto:fabian.gonzalez@upla.cl" class="p-2 bg-white rounded-lg shadow-sm hover:shadow text-gray-400 hover:text-orange-500 transition-colors border border-gray-100">
+                    <i data-lucide="mail" class="w-5 h-5"></i>
+                </a>
+            </div>
+        </div>
+
+        <!-- Columna Derecha: Contenido Interactivo -->
+        <div class="md:w-2/3 p-6 md:p-8 flex flex-col bg-white overflow-hidden">
+            
+            <!-- Navegación -->
+            <nav class="flex overflow-x-auto gap-6 border-b border-gray-100 pb-2 mb-6 custom-scrollbar">
+                <button onclick="switchTab('perfil')" class="nav-btn active text-gray-600 hover:text-gray-900 pb-2 px-1" id="btn-perfil">Perfil</button>
+                <button onclick="switchTab('formacion')" class="nav-btn text-gray-600 hover:text-gray-900 pb-2 px-1" id="btn-formacion">Formación</button>
+                <button onclick="switchTab('trayectoria')" class="nav-btn text-gray-600 hover:text-gray-900 pb-2 px-1" id="btn-trayectoria">Trayectoria</button>
+                <button onclick="switchTab('publicaciones')" class="nav-btn text-gray-600 hover:text-gray-900 pb-2 px-1" id="btn-publicaciones">Publicaciones</button>
+                <button onclick="switchTab('contacto')" class="nav-btn text-gray-600 hover:text-gray-900 pb-2 px-1" id="btn-contacto">Contacto</button>
+            </nav>
+
+            <!-- Contenedor de Paneles con Scroll -->
+            <div class="flex-1 overflow-y-auto pr-2 custom-scrollbar">
+                
+                <!-- Panel: Perfil -->
+                <div id="perfil" class="tab-content active space-y-6">
+                    <!-- Encabezado Bio -->
+                    <div class="bg-orange-50 rounded-xl p-5 border border-orange-100">
+                        <h2 class="text-xl font-bold text-gray-800 mb-2">Resumen Profesional</h2>
+                        <p class="text-sm text-gray-700 leading-relaxed">
+                            Profesor Asociado del Dpto. de Matemáticas, Física y Computación (Facultad de Ciencias Naturales y Exactas).
+                            Experto en tecnología educativa y metodologías activas, actualmente liderando procesos de virtualización e innovación pedagógica en la UPLA.
+                        </p>
+                    </div>
+
+                    <!-- Roles Clave -->
+                    <div>
+                        <h3 class="font-bold text-gray-800 mb-4 flex items-center gap-2">
+                            <i data-lucide="briefcase" class="w-5 h-5 text-orange-500"></i> Roles Destacados
+                        </h3>
+                        <div class="grid grid-cols-1 gap-3">
+                            <div class="flex items-center gap-3 p-3 rounded-lg border border-gray-100 hover:bg-gray-50 transition-colors">
+                                <div class="w-2 h-10 bg-orange-400 rounded-full"></div>
+                                <div>
+                                    <p class="font-bold text-gray-700 text-sm">Director de Educación Virtual</p>
+                                    <p class="text-xs text-gray-500">Universidad de Playa Ancha</p>
+                                </div>
+                            </div>
+                            <div class="flex items-center gap-3 p-3 rounded-lg border border-gray-100 hover:bg-gray-50 transition-colors">
+                                <div class="w-2 h-10 bg-gray-400 rounded-full"></div>
+                                <div>
+                                    <p class="font-bold text-gray-700 text-sm">Coordinador Académico Plan IA en Educación</p>
+                                    <p class="text-xs text-gray-500">CPEIP - UPLA</p>
+                                </div>
+                            </div>
+                            <div class="flex items-center gap-3 p-3 rounded-lg border border-gray-100 hover:bg-gray-50 transition-colors">
+                                <div class="w-2 h-10 bg-blue-400 rounded-full"></div>
+                                <div>
+                                    <p class="font-bold text-gray-700 text-sm">Evaluador Par</p>
+                                    <p class="text-xs text-gray-500">Acreditación Institucional CNA</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Tags Intereses -->
+                    <div>
+                        <h3 class="font-bold text-gray-800 mb-3 text-sm">Áreas de Investigación</h3>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="px-3 py-1 bg-gray-100 text-gray-600 rounded-full text-xs font-medium">Inteligencia Artificial Educativa</span>
+                            <span class="px-3 py-1 bg-gray-100 text-gray-600 rounded-full text-xs font-medium">Aula Invertida</span>
+                            <span class="px-3 py-1 bg-gray-100 text-gray-600 rounded-full text-xs font-medium">Diseño Instruccional</span>
+                            <span class="px-3 py-1 bg-gray-100 text-gray-600 rounded-full text-xs font-medium">Formación Docente</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Panel: Formación -->
+                <div id="formacion" class="tab-content space-y-8">
+                    
+                    <!-- Grados Académicos -->
+                    <div>
+                        <h2 class="text-xl font-bold text-gray-800 mb-4 flex items-center gap-2">
+                            <i data-lucide="graduation-cap" class="text-orange-500"></i> Grados Académicos
+                        </h2>
+                        <div class="space-y-4">
+                            <div class="relative pl-6 border-l-2 border-orange-200">
+                                <div class="absolute -left-[9px] top-1 w-4 h-4 rounded-full bg-orange-500 border-2 border-white"></div>
+                                <h3 class="font-bold text-gray-800">Dr © Tecnología Educativa</h3>
+                                <p class="text-sm text-gray-600">Universitat Rovira i Virgili</p>
+                                <p class="text-xs text-orange-600 mt-1">Suficiencia Investigadora - DEA (U. Complutense, 2009)</p>
+                            </div>
+                            
+                            <div class="relative pl-6 border-l-2 border-gray-200">
+                                <div class="absolute -left-[9px] top-1 w-4 h-4 rounded-full bg-gray-400 border-2 border-white"></div>
+                                <h3 class="font-bold text-gray-800">Máster en e-Learning</h3>
+                                <p class="text-sm text-gray-600">Universidad de Sevilla, 2019</p>
+                            </div>
+
+                            <div class="relative pl-6 border-l-2 border-gray-200">
+                                <div class="absolute -left-[9px] top-1 w-4 h-4 rounded-full bg-gray-400 border-2 border-white"></div>
+                                <h3 class="font-bold text-gray-800">Profesor de Estado y Licenciado en Educación Diferencial</h3>
+                                <p class="text-sm text-gray-600">Pontificia Universidad Católica de Valparaíso, 2002</p>
+                                <p class="text-xs text-gray-500">Mención en Trastornos del Aprendizaje</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Especialización -->
+                    <div>
+                        <h2 class="text-xl font-bold text-gray-800 mb-4 flex items-center gap-2">
+                            <i data-lucide="award" class="text-orange-500"></i> Especialización y Diplomados
+                        </h2>
+                        <div class="grid grid-cols-1 gap-3">
+                            <!-- Item -->
+                            <div class="p-3 bg-gray-50 rounded-lg border border-gray-100">
+                                <span class="text-xs font-bold text-orange-600 bg-orange-100 px-2 py-0.5 rounded">2023</span>
+                                <p class="font-bold text-gray-700 text-sm mt-1">Diplomado en Metodologías Activas con IA y Habilidades Digitales</p>
+                                <p class="text-xs text-gray-500">Universidad Católica de Temuco - Pro Futuro</p>
+                            </div>
+                            <!-- Item -->
+                            <div class="p-3 bg-gray-50 rounded-lg border border-gray-100">
+                                <span class="text-xs font-bold text-gray-600 bg-gray-200 px-2 py-0.5 rounded">2021</span>
+                                <p class="font-bold text-gray-700 text-sm mt-1">Diplomado en TIC para la Docencia Universitaria</p>
+                                <p class="text-xs text-gray-500">UNAM, México</p>
+                            </div>
+                            <!-- Item -->
+                            <div class="p-3 bg-gray-50 rounded-lg border border-gray-100">
+                                <span class="text-xs font-bold text-gray-600 bg-gray-200 px-2 py-0.5 rounded">2020</span>
+                                <p class="font-bold text-gray-700 text-sm mt-1">Diplomado en Tecnologías de Información para Docencia</p>
+                                <p class="text-xs text-gray-500">UTEM, Chile</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Panel: Trayectoria -->
+                <div id="trayectoria" class="tab-content space-y-6">
+                    <h2 class="text-xl font-bold text-gray-800 mb-4 flex items-center gap-2">
+                        <i data-lucide="history" class="text-orange-500"></i> Experiencia Profesional
+                    </h2>
+                    
+                    <div class="space-y-6 relative border-l-2 border-gray-100 ml-3">
+                        
+                        <!-- Job 1 -->
+                        <div class="ml-6 relative">
+                            <span class="absolute -left-[31px] top-1.5 w-4 h-4 bg-orange-500 rounded-full border-2 border-white shadow"></span>
+                            <div class="bg-white p-4 rounded-xl border border-gray-100 shadow-sm hover:shadow-md transition-shadow">
+                                <span class="text-xs font-bold text-orange-600 uppercase tracking-wide">Junio 2023 - Presente</span>
+                                <h3 class="text-lg font-bold text-gray-800 mt-1">Director de Educación Virtual</h3>
+                                <p class="text-sm text-gray-600 font-medium">Universidad de Playa Ancha (UPLA)</p>
+                                <p class="text-sm text-gray-500 mt-2">Liderazgo estratégico en la implementación de educación a distancia y tecnologías educativas.</p>
+                            </div>
+                        </div>
+
+                        <!-- Job 2 -->
+                        <div class="ml-6 relative">
+                            <span class="absolute -left-[31px] top-1.5 w-4 h-4 bg-gray-300 rounded-full border-2 border-white"></span>
+                            <div class="bg-white p-4 rounded-xl border border-gray-100 shadow-sm hover:shadow-md transition-shadow">
+                                <span class="text-xs font-bold text-gray-500 uppercase tracking-wide">2016 - 2021</span>
+                                <h3 class="text-lg font-bold text-gray-800 mt-1">Diseñador Instruccional y Gestión</h3>
+                                <p class="text-sm text-gray-600 font-medium">Dirección de Educación Virtual, UPLA</p>
+                                <p class="text-sm text-gray-500 mt-2">Gestión en procesos de virtualización de programas académicos.</p>
+                            </div>
+                        </div>
+
+                        <!-- Job 3 -->
+                        <div class="ml-6 relative">
+                            <span class="absolute -left-[31px] top-1.5 w-4 h-4 bg-gray-300 rounded-full border-2 border-white"></span>
+                            <div class="bg-white p-4 rounded-xl border border-gray-100 shadow-sm hover:shadow-md transition-shadow">
+                                <span class="text-xs font-bold text-gray-500 uppercase tracking-wide">2011 - 2016</span>
+                                <h3 class="text-lg font-bold text-gray-800 mt-1">Coordinador Académico (TICs)</h3>
+                                <p class="text-sm text-gray-600 font-medium">Universidad de Chile</p>
+                                <p class="text-sm text-gray-500 mt-2">Programas de perfeccionamiento docente en tecnologías.</p>
+                            </div>
+                        </div>
+
+                        <!-- Job 4 -->
+                        <div class="ml-6 relative">
+                            <span class="absolute -left-[31px] top-1.5 w-4 h-4 bg-gray-300 rounded-full border-2 border-white"></span>
+                            <div class="bg-white p-4 rounded-xl border border-gray-100 shadow-sm hover:shadow-md transition-shadow">
+                                <span class="text-xs font-bold text-gray-500 uppercase tracking-wide">2006 - 2011</span>
+                                <h3 class="text-lg font-bold text-gray-800 mt-1">Coordinador Equipo Diseño Multimedial</h3>
+                                <p class="text-sm text-gray-600 font-medium">Pontificia Universidad Católica de Valparaíso</p>
+                                <p class="text-sm text-gray-500 mt-2">Proyecto Formadocente - Chilecalifica.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Panel: Publicaciones -->
+                <div id="publicaciones" class="tab-content space-y-6">
+                    <h2 class="text-xl font-bold text-gray-800 flex items-center gap-2">
+                        <i data-lucide="book-open" class="text-orange-500"></i> Publicaciones Académicas
+                    </h2>
+
+                    <div class="space-y-4">
+                        <!-- 2024 -->
+                        <div class="relative pl-4 border-l-2 border-orange-500">
+                            <h3 class="text-lg font-bold text-gray-800 mb-2">2024</h3>
+                            
+                            <div class="space-y-3">
+                                <div class="bg-white p-4 rounded-xl border border-gray-100 hover:shadow-md transition-all">
+                                    <h4 class="font-bold text-sm text-gray-800">Grado de logro de la competencia digital (GLCD) en relación a la deserción de estudiantes universitarios</h4>
+                                    <p class="text-xs text-gray-600 mt-1 italic">Formación universitaria, 17(3), 153-164</p>
+                                    <a href="https://dialnet.unirioja.es/servlet/articulo?codigo=9692312" target="_blank" class="text-xs text-orange-500 hover:underline flex items-center gap-1 mt-1 font-bold">
+                                        <i data-lucide="link" class="w-3 h-3"></i> Ver Recurso Online
+                                    </a>
+                                </div>
+
+                                <div class="bg-white p-4 rounded-xl border border-gray-100 hover:shadow-md transition-all">
+                                    <h4 class="font-bold text-sm text-gray-800">Diseño de rutas para el aprendizaje adaptativo de idiomas con inteligencia artificial generativa conversacional</h4>
+                                    <p class="text-xs text-gray-600 mt-1 italic">Transformació Digital de l’Educació a l’Era de la Intel·ligència Artificial</p>
+                                    <a href="https://doi.org/10.14679/3542" target="_blank" class="text-xs text-orange-500 hover:underline flex items-center gap-1 mt-1 font-bold">
+                                        <i data-lucide="link" class="w-3 h-3"></i> Ver DOI
+                                    </a>
+                                </div>
+
+                                <div class="bg-white p-4 rounded-xl border border-gray-100 hover:shadow-md transition-all">
+                                    <h4 class="font-bold text-sm text-gray-800">Herramientas de IA generativa: Uso y apropiación para la formación docente</h4>
+                                    <p class="text-xs text-gray-600 mt-1 italic">Transformació Digital de l’Educació a l’Era de la Intel·ligència Artificial</p>
+                                    <a href="https://doi.org/10.14679/3542" target="_blank" class="text-xs text-orange-500 hover:underline flex items-center gap-1 mt-1 font-bold">
+                                        <i data-lucide="link" class="w-3 h-3"></i> Ver DOI
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 2023 -->
+                        <div class="relative pl-4 border-l-2 border-gray-200">
+                            <h3 class="text-lg font-bold text-gray-600 mb-2">2023</h3>
+                            
+                            <div class="space-y-3">
+                                <div class="bg-gray-50 p-4 rounded-xl border border-gray-100 hover:shadow-md transition-all">
+                                    <h4 class="font-bold text-sm text-gray-800">Exploring the Benefits and Challenges of AI-Language Learning Tools</h4>
+                                    <p class="text-xs text-gray-600 mt-1 italic">International Journal of Social Sciences and Humanities Invention 10(1)</p>
+                                    <a href="https://valleyinternational.net/index.php/theijsshi/article/view/3771" target="_blank" class="text-xs text-orange-500 hover:underline flex items-center gap-1 mt-1 font-bold">
+                                        <i data-lucide="link" class="w-3 h-3"></i> Ver Artículo
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 2022 -->
+                        <div class="relative pl-4 border-l-2 border-gray-200">
+                            <h3 class="text-lg font-bold text-gray-600 mb-2">2022</h3>
+                            
+                            <div class="space-y-3">
+                                <div class="bg-gray-50 p-4 rounded-xl border border-gray-100 hover:shadow-md transition-all">
+                                    <h4 class="font-bold text-sm text-gray-800">Rule-Based Automation in Moodle for Self-Instructional Learning</h4>
+                                    <p class="text-xs text-gray-600 mt-1 italic">International Journal of Social Science and Education Research Studies 2(10)</p>
+                                    <a href="https://www.semanticscholar.org/paper/Rule-Based-Automation-in-Moodle-for-Learning-Araya/a7d07a929df9620d576324381eea309f0fc72252" target="_blank" class="text-xs text-orange-500 hover:underline flex items-center gap-1 mt-1 font-bold">
+                                        <i data-lucide="link" class="w-3 h-3"></i> Ver Recurso
+                                    </a>
+                                </div>
+
+                                <div class="bg-gray-50 p-4 rounded-xl border border-gray-100 hover:shadow-md transition-all">
+                                    <h4 class="font-bold text-sm text-gray-800 uppercase">Covid 19 and Higher Education: Challenges and Possibilities...</h4>
+                                    <p class="text-xs text-gray-600 mt-1 italic">Journal of Language and Linguistic Studies 18(2), 564-578</p>
+                                    <a href="https://www.jlls.org/index.php/jlls/article/view/4383" target="_blank" class="text-xs text-orange-500 hover:underline flex items-center gap-1 mt-1 font-bold">
+                                        <i data-lucide="link" class="w-3 h-3"></i> Ver Artículo
+                                    </a>
+                                </div>
+
+                                <div class="bg-gray-50 p-4 rounded-xl border border-gray-100 hover:shadow-md transition-all">
+                                    <h4 class="font-bold text-sm text-gray-800">El soporte automatizado para el aprendizaje online como apoyo auto-instruccional en LMS Moodle</h4>
+                                    <p class="text-xs text-gray-600 mt-1 italic">Revista Docencia Universitaria 22(1&2), 32-39</p>
+                                    <a href="http://saber.ucv.ve/ojs/index.php/rev_docu/article/view/26133" target="_blank" class="text-xs text-orange-500 hover:underline flex items-center gap-1 mt-1 font-bold">
+                                        <i data-lucide="link" class="w-3 h-3"></i> Ver Artículo
+                                    </a>
+                                </div>
+
+                                <div class="bg-gray-50 p-4 rounded-xl border border-gray-100 hover:shadow-md transition-all">
+                                    <h4 class="font-bold text-sm text-gray-800">La construcción formativa en espacios virtuales, como proceso inherente al desarrollo profesional-laboral</h4>
+                                    <p class="text-xs text-gray-600 mt-1 italic">Revista de Orientación Educacional 36(70), 70-82</p>
+                                    <a href="https://dialnet.unirioja.es/servlet/articulo?codigo=9368245" target="_blank" class="text-xs text-orange-500 hover:underline flex items-center gap-1 mt-1 font-bold">
+                                        <i data-lucide="link" class="w-3 h-3"></i> Ver Artículo
+                                    </a>
+                                </div>
+                                
+                                <div class="bg-gray-50 p-4 rounded-xl border border-gray-100 hover:shadow-md transition-all">
+                                    <h4 class="font-bold text-sm text-gray-800">Diseño de recursos digitales para la enseñanza del idioma Inglés con herramientas de autor</h4>
+                                    <p class="text-xs text-gray-600 mt-1 italic">Docencia Universitaria 22 (1 y 2), 50-58</p>
+                                    <a href="https://www.researchgate.net/publication/361316610_Diseno_de_recursos_digitales_para_la_ensenanza_del_idioma_ingles" target="_blank" class="text-xs text-orange-500 hover:underline flex items-center gap-1 mt-1 font-bold">
+                                        <i data-lucide="link" class="w-3 h-3"></i> Ver Recurso
+                                    </a>
+                                </div>
+
+                                <div class="bg-gray-50 p-4 rounded-xl border border-gray-100 transition-all">
+                                    <h4 class="font-bold text-sm text-gray-800">Habilitación didáctica digital para la formación de formadores</h4>
+                                    <p class="text-xs text-gray-600 mt-1 italic">8º Encuentro universitario de mejores prácticas de uso de TIC</p>
+                                </div>
+
+                                <div class="bg-gray-50 p-4 rounded-xl border border-gray-100 transition-all">
+                                    <h4 class="font-bold text-sm text-gray-800">Modelo de transferencia didáctica en competencias digitales</h4>
+                                    <p class="text-xs text-gray-600 mt-1 italic">1º Seminario de Innovación en el aula: experiencias docentes</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 2015 -->
+                        <div class="relative pl-4 border-l-2 border-gray-200">
+                            <h3 class="text-lg font-bold text-gray-600 mb-2">2015</h3>
+                            <div class="bg-gray-50 p-4 rounded-xl border border-gray-100 hover:shadow-md transition-all">
+                                <h4 class="font-bold text-sm text-gray-800">La Situación de la Docencia Superior y la Irrupción de la Educación en Red</h4>
+                                <p class="text-xs text-gray-600 mt-1 italic">Revista Imago 7, 24-41</p>
+                                <a href="https://dialnet.unirioja.es/servlet/articulo?codigo=5906757" target="_blank" class="text-xs text-orange-500 hover:underline flex items-center gap-1 mt-1 font-bold">
+                                    <i data-lucide="link" class="w-3 h-3"></i> Ver Artículo
+                                </a>
+                            </div>
+                        </div>
+
+                        <!-- 2011 & 2010 -->
+                        <div class="relative pl-4 border-l-2 border-gray-200">
+                            <h3 class="text-lg font-bold text-gray-600 mb-2">2010 - 2011</h3>
+                            <div class="space-y-3">
+                                <div class="bg-gray-50 p-4 rounded-xl border border-gray-100 hover:shadow-md transition-all">
+                                    <h4 class="font-bold text-sm text-gray-800">Education in Chile: Towards the Virtualization of our Educational Future?</h4>
+                                    <p class="text-xs text-gray-600 mt-1 italic">e-Learning 2011</p>
+                                    <a href="https://www.researchgate.net/publication/364070180_Education_in_Chile_Towards_the_Virtualization_of_our_Educational_Future" target="_blank" class="text-xs text-orange-500 hover:underline flex items-center gap-1 mt-1 font-bold">
+                                        <i data-lucide="link" class="w-3 h-3"></i> Ver en ResearchGate
+                                    </a>
+                                </div>
+
+                                <div class="bg-gray-50 p-4 rounded-xl border border-gray-100 hover:shadow-md transition-all">
+                                    <h4 class="font-bold text-sm text-gray-800 uppercase">Curriculum Design for undergraduate students...</h4>
+                                    <p class="text-xs text-gray-600 mt-1 italic">ICERI2010 Proceedings, 5414-5424</p>
+                                    <a href="https://library.iated.org/view/GOMEZ2010CUR" target="_blank" class="text-xs text-orange-500 hover:underline flex items-center gap-1 mt-1 font-bold">
+                                        <i data-lucide="link" class="w-3 h-3"></i> Ver en Librería Digital
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+
+                <!-- Panel: Contacto -->
+                <div id="contacto" class="tab-content space-y-6">
+                    <h2 class="text-xl font-bold text-gray-800 flex items-center gap-2">
+                        <i data-lucide="mail" class="text-orange-500"></i> Canales de Contacto
+                    </h2>
+                    
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <a href="mailto:fabian.gonzalez@upla.cl" class="flex flex-col p-4 bg-gray-50 rounded-xl hover:bg-orange-50 transition-colors border border-gray-100 group">
+                            <div class="flex items-center gap-3 mb-2">
+                                <div class="p-2 bg-white rounded-full shadow-sm text-orange-500">
+                                    <i data-lucide="at-sign" class="w-4 h-4"></i>
+                                </div>
+                                <span class="text-xs font-bold uppercase text-gray-500">Email Institucional</span>
+                            </div>
+                            <span class="font-bold text-gray-800 break-all group-hover:text-orange-700">fabian.gonzalez@upla.cl</span>
+                        </a>
+
+                        <a href="https://orcid.org/0000-0002-5276-725X" target="_blank" class="flex flex-col p-4 bg-gray-50 rounded-xl hover:bg-orange-50 transition-colors border border-gray-100 group">
+                            <div class="flex items-center gap-3 mb-2">
+                                <div class="p-2 bg-white rounded-full shadow-sm text-[#A6CE39]">
+                                    <i data-lucide="link" class="w-4 h-4"></i>
+                                </div>
+                                <span class="text-xs font-bold uppercase text-gray-500">Perfil Investigador</span>
+                            </div>
+                            <span class="font-bold text-gray-800 group-hover:text-orange-700">Ver ORCID</span>
+                        </a>
+                    </div>
+                    
+                    <div class="mt-4 p-6 bg-orange-500 rounded-xl text-white text-center shadow-lg">
+                        <h3 class="font-bold text-lg mb-1">Diplomados Online, Universidad de Las Américas</h3>
+                        <p class="text-orange-100 text-sm">Facultad de Ciencias Naturales y Exactas</p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <!-- Script de Funcionalidad -->
+    <script>
+        // Inicializar Iconos
+        lucide.createIcons();
+
+        // Lógica de Pestañas
+        function switchTab(tabId) {
+            // Remover clase active de todos los contenidos
+            document.querySelectorAll('.tab-content').forEach(content => {
+                content.classList.remove('active');
+            });
+            
+            // Remover clase active de todos los botones
+            document.querySelectorAll('.nav-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+
+            // Activar el contenido seleccionado
+            document.getElementById(tabId).classList.add('active');
+            
+            // Activar el botón seleccionado
+            document.getElementById('btn-' + tabId).classList.add('active');
+        }
+    </script>
+</body>
+</html>
